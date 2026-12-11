@@ -101,6 +101,33 @@ export const customRules: Rule[] = [
     keywords: ['sk_'],
   },
 
+  {
+    id: 'generic-secret-assignment',
+    label: 'Generic API Key / Secret',
+    regex: new RegExp(
+      '(?:(?:api|access|auth|app|client|private|public|secret|session|service|refresh|sign|signing|encrypt(?:ion)?|master|aws|gcp|azure|db|database)[ _.-]?(?:keys?|tokens?|secrets?|passwords?|passwd|pwd|credentials?)|passwords?|passwd|passphrase|secrets?|credentials?)' +
+        '[ \\t\\w.-]{0,20}["\'\\s]{0,3}(?:=>|:{1,3}=?|\\?=|=|:)["\'\\s=\\x60]{0,5}' +
+        // Floor of 8 matches the entropy gate: a value shorter than 8 chars
+        // can never reach entropy 3.0 (entropy <= log2(length)), so entropy —
+        // not an arbitrary length — does the filtering of short secrets.
+        '([\\w.=-]{8,200})',
+      'i',
+    ),
+    keywords: [
+      'key', 'token', 'secret', 'password', 'passwd', 'pwd',
+      'passphrase', 'credential', 'creds', 'api', 'auth', 'access',
+    ],
+    entropy: 3.0,
+    // Suppress obvious placeholders. A real secret is very unlikely to
+    // contain these substrings; a documentation example almost always does.
+    allowlist: {
+      stopwords: [
+        'your', 'example', 'placeholder', 'changeme', 'redacted',
+        'dummy', 'insert', 'xxxx', '....', 'notreal', 'replace',
+      ],
+    },
+  },
+
   // ─── Sanity bare tokens ───────────────────────────────────────────
   // TruffleHog's sanity rule matches sk + 79 alphanumeric chars but
   // requires "sanity" keyword in the input. Sanity tokens start with

@@ -180,7 +180,7 @@ function extractSecret(match: RegExpExecArray, rule: Rule): string {
   return match[0]
 }
 
-const GENERIC_RULE_IDS = new Set(['generic-sk-secret', 'bearer-token', 'sanity-bare'])
+const GENERIC_RULE_IDS = new Set(['generic-sk-secret', 'bearer-token', 'sanity-bare', 'generic-secret-assignment'])
 
 /**
  * Scan a string for secrets.

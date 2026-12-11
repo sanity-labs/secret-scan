@@ -3,3 +3,4 @@ dist/
 *.tgz
 gitleaks.toml
 .trufflehog
+.idea
